@@ -27,7 +27,7 @@ def compose(p: dict) -> str:
     else:
         cause, action = f"grain temperature {f['grain_temp']:.1f}C", "Shade the store, ventilate at night, check for insects."
     tag = "URGENT" if p["level"] == 2 else "WARNING"
-    en = f"SFLP {tag}: {s['name']}, {cause}. Spoilage risk in next 3 days. {action} Reply 1 when checked."
+    en = f"HUNIKA {tag}: {s['name']}, {cause}. Spoilage risk in next 3 days. {action} Reply 1 when checked."
     rw = (f"IBURIRA: Ububiko bwa {s['district']}, ubuhehere bw'{c['rw']} ni {f['grain_moisture']:.1f}%. "
           f"Mwanike neza kugeza munsi ya {c['m_safe']}%.")
     return en + "\n" + rw
@@ -64,7 +64,7 @@ def check_and_alert(preds: list[dict]) -> list[dict]:
         if p["level"] > prev:
             text = compose(p)
         elif p["level"] == 0 and prev > 0:
-            text = f"SFLP: {p['store']['name']} is back to safe conditions. Keep weekly checks."
+            text = f"HUNIKA: {p['store']['name']} is back to safe conditions. Keep weekly checks."
         else:
             state[sid] = p["level"]
             continue

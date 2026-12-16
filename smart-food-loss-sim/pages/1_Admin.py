@@ -12,11 +12,11 @@ import streamlit as st
 
 import registry
 import sim_control as sc
-from config import STORES, USERS
+from config import APP_NAME, ICON_PNG, STORES, USERS
 from i18n import crop_name, header, lang, t
 from notify import alert_watch
 
-st.set_page_config(page_title="Admin · Smart Food Loss Prevention", page_icon="🔐", layout="wide")
+st.set_page_config(page_title=f"Admin · {APP_NAME}", page_icon=ICON_PNG, layout="wide")
 
 STORE_NAMES = {s["id"]: s["name"] for s in STORES}
 
@@ -35,8 +35,6 @@ def login_form():
                 st.session_state.user = {"username": username, "name": user["name"], "role": user["role"]}
                 st.rerun()
             st.error(t("login_bad"))
-    with mid:
-        st.caption(t("login_hint"))
 
 
 if "user" not in st.session_state:

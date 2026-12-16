@@ -13,12 +13,12 @@ import streamlit as st
 import registry
 import sim_control as sc
 from ai_view import fmt_ts, is_offline
-from config import STORES
+from config import APP_NAME, ICON_PNG, STORES
 from i18n import crop_name, header, t
 from notify import alert_watch
 from predictor import load_readings
 
-st.set_page_config(page_title="Simulation control · Smart Food Loss Prevention", page_icon="🎛️", layout="wide")
+st.set_page_config(page_title=f"Simulation control · {APP_NAME}", page_icon=ICON_PNG, layout="wide")
 header("sim_title")
 alert_watch()   # SMS alerts and desktop notifications while you run scenarios
 

@@ -3,6 +3,12 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent
+
+# ---- Branding --------------------------------------------------------------
+APP_NAME = "Hunika"
+APP_TAGLINE = "Smart storage, zero loss."
+LOGO_SVG = str(BASE_DIR / "assets" / "hunika-logo.svg")   # shown at the top of the sidebar
+ICON_PNG = str(BASE_DIR / "assets" / "hunika-icon.png")   # browser tab icon
 DATA_DIR = BASE_DIR / "data"
 DATA_DIR.mkdir(exist_ok=True)
 

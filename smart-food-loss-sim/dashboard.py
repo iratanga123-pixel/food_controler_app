@@ -11,12 +11,12 @@ import streamlit as st
 import registry
 from ai_view import ai_panel
 from alerts import check_and_alert
-from config import CROPS
+from config import APP_NAME, CROPS, ICON_PNG
 from i18n import crop_name, header, lang, t
 from notify import show_alerts
 from predictor import load_readings, predict_all, risk_score
 
-st.set_page_config(page_title="Smart Food Loss Prevention", page_icon="🌾", layout="wide")
+st.set_page_config(page_title=APP_NAME, page_icon=ICON_PNG, layout="wide")
 COLORS = {"Good": "#2c7f4a", "Watch": "#c98a14", "Act now": "#c0392b"}
 
 header("app_title")

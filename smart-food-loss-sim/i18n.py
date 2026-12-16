@@ -12,7 +12,7 @@ LANGS = {"en": "English", "rw": "Kinyarwanda"}
 
 STRINGS = {
     # ---- shared ----
-    "app_title": ("Smart Food Loss Prevention", "Kurwanya Ibihombo by'Umusaruro mu Bubiko"),
+    "app_title": ("Hunika", "Hunika"),
     "Good": ("Good", "Ni byiza"),
     "Watch": ("Watch", "Witondere"),
     "Act now": ("Act now", "Fata ingamba nonaha"),
@@ -43,7 +43,7 @@ STRINGS = {
                    "Notifications → Allow, hanyuma wongere ufungure urupapuro."),
     "ns_allow": ("Allow notifications", "Emera imenyesha"),
     "ns_test": ("Send a test notification", "Ohereza imenyesha ry'igerageza"),
-    "ns_test_title": ("Smart Food Loss Prevention", "Kurwanya Ibihombo by'Umusaruro"),
+    "ns_test_title": ("Hunika", "Hunika"),
     "ns_test_body": ("Notifications are working. You will be told here when a store needs action.",
                      "Imenyesha rirakora. Uzajya umenyeshwa hano igihe ububiko bukeneye ingamba."),
     "nt_title": ("Allow notifications?", "Wemera kubona imenyesha?"),
@@ -433,13 +433,15 @@ _TOOLBAR_CSS = """
 /* Pin the language button into Streamlit's top bar, right next to the ⋮ menu
    (where the Light / Dark theme setting lives). */
 .st-key-lang_toolbar {
-    position: fixed; top: 0.6rem; right: 3.6rem;
+    position: fixed; top: 0.6rem; right: 5.5rem;
     z-index: 999991; width: auto !important;
 }
 .st-key-lang_toolbar button { padding: 0.1rem 0.6rem; min-height: 2rem; }
 [data-testid="stPopoverBody"]:has(.sflp-nset) { min-width: 300px; max-width: 360px; }
 /* The Deploy button would sit in the same spot; it is not used by this app. */
 [data-testid="stAppDeployButton"] { display: none; }
+/* Hide Streamlit's own footer so the app shows its own name only. */
+footer, [data-testid="stFooter"] { visibility: hidden; height: 0; }
 </style>
 """
 
@@ -459,4 +461,10 @@ def header(title_key: str):
             st.markdown(f"**🔔 {t('ns_header')}**")
             settings_panel()
     ask_permission()
+    from config import APP_TAGLINE, LOGO_SVG
+    st.logo(LOGO_SVG, size="large")
+    from branding import inject_app_manifest   # "Install app" shows Hunika, not Streamlit
+    inject_app_manifest()
     st.title(t(title_key))
+    if title_key == "app_title":
+        st.caption(APP_TAGLINE)
